@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนนาน้อย - ทัวร์นาเมนต์ Free Fire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .thai-font {
+            font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #0f1419;
+            color: #e0e0e0;
+        }
+        
+        .gradient-accent {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+        
+        .neon-yellow {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .card-dark {
+            background-color: #1a1f2e;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin:hover {
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #0f1419;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-hidden {
+            display: none !important;
+        }
+        
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .bracket-item {
+            background-color: #1a1f2e;
+            border: 2px solid #ffd700;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            margin: 0.25rem;
+            font-size: 0.75rem;
+        }
+        
+        input, textarea, select {
+            background-color: #2d3142 !important;
+            border-color: rgba(255, 215, 0, 0.3) !important;
+            color: #e0e0e0 !important;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: #ffd700 !important;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1) !important;
+        }
+        
+        input::placeholder {
+            color: #888 !important;
+        }
+        
+        .scroll-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .scroll-container::-webkit-scrollbar-track {
+            background: #1a1f2e;
+        }
+        
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+        
+        .alert-warning {
+            background-color: rgba(217, 119, 6, 0.1);
+            border-left: 4px solid #d97706;
+        }
+        
+        .team-badge {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 237, 74, 0.1) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+        
+        .status-pending {
+            background-color: rgba(217, 119, 6, 0.2);
+            color: #fbbf24;
+        }
+        
+        .status-approved {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+        
+        .status-rejected {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body class="thai-font">
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full bg-gradient-to-r from-[#0f1419] to-[#1a1f2e] border-b border-yellow-600 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Section -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-gamepad text-black text-xl font-bold"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold neon-yellow">โรงเรียนนาน้อย</div>
+                        <div class="text-xs text-gray-400">ทัวร์นาเมนต์ Free Fire</div>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('home')" class="text-gray-300 hover:text-yellow-400 transition duration-300 font-semibold">
+                        <i class="fas fa-home mr-2"></i>หน้าแรก
+                    </button>
+                    <button onclick="scrollToSection('register')" class="text-gray-300 hover:text-yellow-400 transition duration-300 font-semibold">
+                        <i class="fas fa-clipboard-list mr-2"></i>สมัครสมาชิก
+                    </button>
+                    <button onclick="scrollToSection('bracket')" class="text-gray-300 hover:text-yellow-400 transition duration-300 font-semibold">
+                        <i class="fas fa-sitemap mr-2"></i>ตารางแข่ง
+                    </button>
+                </div>
+
+                <!-- Auth Section -->
+                <div class="flex items-center space-x-4">
+                    <div id="userDisplay" class="text-right hidden">
+                        <div id="userName" class="text-yellow-400 font-bold text-sm"></div>
+                        <div id="userRole" class="text-xs text-gray-400"></div>
+                    </div>
+                    <button id="loginBtn" onclick="openLoginModal()" class="btn-gold px-4 py-2 rounded-lg font-bold">
+                        <i class="fas fa-sign-in-alt mr-2"></i>เข้าสู่ระบบ
+                    </button>
+                    <button id="logoutBtn" onclick="logout()" class="btn-gold px-4 py-2 rounded-lg font-bold hidden">
+                        <i class="fas fa-sign-out-alt mr-2"></i>ออกจา��ระบบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen bg-gradient-to-br from-[#0f1419] via-[#1a1f2e] to-[#0f1419] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 w-72 h-72 bg-yellow-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+                <div class="absolute bottom-10 right-10 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                <div class="mb-8 animate-bounce">
+                    <i class="fas fa-trophy text-6xl neon-yellow"></i>
+                </div>
+                <h1 class="text-6xl md:text-7xl font-black mb-6 leading-tight">
+                    <span class="neon-yellow">ทัวร์นาเมนต์</span><br>
+                    <span class="text-white">Free Fire</span>
+                </h1>
+                <p class="text-2xl text-yellow-300 font-bold mb-4">โรงเรียนนาน้อย จังหวัดน่าน</p>
+                <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+                    เข้าร่วมการแข่งขันอีสปอร์ตระดับโรงเรียน ชิงเงินรางวัลและเกียรติยศ ลงทะเบียนทีมของคุณวันนี้!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+                    <button onclick="scrollToSection('register')" class="btn-gold px-8 py-4 rounded-lg font-bold text-lg hover:shadow-xl transform hover:scale-105 transition">
+                        <i class="fas fa-edit mr-3"></i>ลงทะเบียนเลย
+                    </button>
+                    <button onclick="scrollToSection('bracket')" class="px-8 py-4 rounded-lg font-bold text-lg border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black transition">
+                        <i class="fas fa-chart-tree mr-3"></i>ดูตารางแข่ง
+                    </button>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="grid md:grid-cols-3 gap-6 mt-16">
+                    <div class="card-dark card-hover p-6 rounded-lg">
+                        <i class="fas fa-users text-4xl neon-yellow mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">ทีม 4+1</h3>
+                        <p class="text-gray-400">เล่น 4 คนหลัก + 1 สำรอง</p>
+                    </div>
+                    <div class="card-dark card-hover p-6 rounded-lg">
+                        <i class="fas fa-coins text-4xl neon-yellow mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">เงินรางวัล</h3>
+                        <p class="text-gray-400">ชิงรางวัลสูงสุด 10,000 บาท</p>
+                    </div>
+                    <div class="card-dark card-hover p-6 rounded-lg">
+                        <i class="fas fa-calendar text-4xl neon-yellow mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">วันที่แข่ง</h3>
+                        <p class="text-gray-400">30 มิถุนายน 2566</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="min-h-screen bg-[#0f1419] py-20 px-4">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-5xl font-black mb-4 text-center">
+                    <span class="neon-yellow">ลงทะเบียน</span>
+                    <span class="text-white">ทีมแข่ง</span>
+                </h2>
+                <p class="text-center text-gray-400 mb-12 text-lg">กรอกข้อมูลทีมของคุณ โดยมีความละเอียดและถูกต้อง</p>
+
+                <div class="card-dark p-8 rounded-lg fade-in">
+                    <form id="registerForm" onsubmit="submitTeam(event)">
+                        <!-- Team Info -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center">
+                                <i class="fas fa-shield-alt mr-3"></i>ข้อมูลทีม
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-yellow-300 font-bold mb-2">ชื่อทีม <span class="text-red-500">*</span></label>
+                                    <input type="text" id="teamName" placeholder="เช่น Dragon Slayer" required class="w-full px-4 py-3 rounded-lg outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-yellow-300 font-bold mb-2">เบอร์โทรหัวหน้าทีม <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="captainPhone" placeholder="08X-XXX-XXXX" required class="w-full px-4 py-3 rounded-lg outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Members -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center">
+                                <i class="fas fa-users mr-3"></i>ข้อมูลสมาชิก (4 คนหลัก)
+                            </h3>
+                            <div class="alert-warning p-4 rounded-lg mb-6 flex items-start">
+                                <i class="fas fa-exclamation-triangle text-yellow-600 mr-3 mt-1 flex-shrink-0"></i>
+                                <p class="text-sm"><span class="font-bold">⚠️ สำคัญ:</span> ห้ามใช้ Free Fire UID ปลอม! ต้องเป็น UID จริงจากเกม อย่างเช่น 1234567890 ที่สามารถค้นหาในเกมได้</p>
+                            </div>
+                            
+                            <div id="membersContainer" class="space-y-6">
+                                <!-- Members will be generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Reserve Member -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center">
+                                <i class="fas fa-user-shield mr-3"></i>สมาชิกสำรอง (1 คน)
+                            </h3>
+                            <div class="bg-[#252d3d] p-6 rounded-lg">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-300 font-bold mb-2">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                                        <input type="text" id="reserveName" placeholder="ชื่อจริง นามสกุล" required class="w-full px-4 py-3 rounded-lg outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 font-bold mb-2">Free Fire UID <span class="text-red-500">*</span></label>
+                                        <input type="number" id="reserveUID" placeholder="UID จากเกม" required class="w-full px-4 py-3 rounded-lg outline-none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-gold w-full py-4 rounded-lg font-bold text-lg hover:shadow-xl transform hover:scale-[1.02] transition">
+                            <i class="fas fa-paper-plane mr-3"></i>ส่งใบสมัคร
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Registered Teams -->
+                <div class="mt-16">
+                    <h3 class="text-3xl font-bold mb-8 text-yellow-400">
+                        <i class="fas fa-list mr-3"></i>ทีมที่ลงทะเบียน
+                    </h3>
+                    <div id="teamsList" class="grid gap-4">
+                        <p class="text-gray-400 text-center py-8">ยังไม่มีทีมที่ลงทะเบียน</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bracket Section -->
+        <section id="bracket" class="min-h-screen bg-gradient-to-b from-[#1a1f2e] to-[#0f1419] py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-5xl font-black mb-4 text-center">
+                    <span class="neon-yellow">ตาราง</span>
+                    <span class="text-white">การแข่งขัน</span>
+                </h2>
+                <p class="text-center text-gray-400 mb-12 text-lg">เพื่อดูตำแหน่งการแข่งขัน และสถานะของทีมของคุณ</p>
+
+                <div class="card-dark p-8 rounded-lg">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-6">
+                            <i class="fas fa-sitemap mr-3"></i>รอบแบ่งกลุ่ม (Group Stage)
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6 scroll-container max-h-96 overflow-y-auto">
+                            <div id="bracketContainer">
+                                <p class="text-gray-400 text-center py-8">ยังไม่มีข้อมูลการแข่งขัน</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#252d3d] p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-yellow-400 mb-4">
+                            <i class="fas fa-info-circle mr-2"></i>สถานะการแข่งขัน
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">สถานะปัจจุบัน:</span>
+                                <span id="bracketStatus" class="font-bold text-yellow-400">รอการเริ่มการแข่งขัน</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">ทีมที่ลงทะเบียน:</span>
+                                <span id="registeredCount" class="font-bold text-yellow-400">0 ทีม</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">ทีมที่อนุมัติแล้ว:</span>
+                                <span id="approvedCount" class="font-bold text-yellow-400">0 ทีม</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="adminPanel" class="min-h-screen bg-gradient-to-b from-[#1a1f2e] to-[#0f1419] py-20 px-4 section-hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-5xl font-black">
+                        <span class="text-red-500">แผงควบคุม</span>
+                        <span class="text-white">ผู้ดูแลระบบ</span>
+                    </h2>
+                    <div class="px-4 py-2 bg-red-600 rounded-lg font-bold text-white flex items-center">
+                        <i class="fas fa-shield-alt mr-2"></i>โหมดแอดมิน
+                    </div>
+                </div>
+
+                <!-- Team Management -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Pending Teams -->
+                    <div class="card-dark border-red-500 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-red-400 mb-6 flex items-center">
+                            <i class="fas fa-hourglass-half mr-3"></i>ทีมรอการอนุมัติ
+                        </h3>
+                        <div id="pendingTeams" class="space-y-4 max-h-96 overflow-y-auto scroll-container">
+                            <p class="text-gray-400 text-center py-8">ไม่มีทีมรอการอนุมัติ</p>
+                        </div>
+                    </div>
+
+                    <!-- Approved Teams -->
+                    <div class="card-dark border-green-500 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-green-400 mb-6 flex items-center">
+                            <i class="fas fa-check-circle mr-3"></i>ทีมที่อนุมัติแล้ว
+                        </h3>
+                        <div id="approvedTeams" class="space-y-4 max-h-96 overflow-y-auto scroll-container">
+                            <p class="text-gray-400 text-center py-8">ไม่มีทีมที่อนุมัติ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bracket Management -->
+                <div class="card-dark p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <i class="fas fa-trophy mr-3"></i>จัดการตารางแข่งและผลคะแนน
+                    </h3>
+                    
+                    <div class="mb-8 p-6 bg-[#252d3d] rounded-lg">
+                        <label class="block text-yellow-300 font-bold mb-2">เพิ่มการแข่งขัน</label>
+                        <div class="grid md:grid-cols-3 gap-4 mb-4">
+                            <select id="bracketTeam1" class="px-4 py-2 rounded-lg outline-none">
+                                <option value="">-- เลือกทีมที่ 1 --</option>
+                            </select>
+                            <select id="bracketTeam2" class="px-4 py-2 rounded-lg outline-none">
+                                <option value="">-- เลือกทีมที่ 2 --</option>
+                            </select>
+                            <button onclick="addBracket()" class="btn-gold px-4 py-2 rounded-lg font-bold">
+                                <i class="fas fa-plus mr-2"></i>เพิ่มการแข่ง
+                            </button>
+                        </div>
+                        <div id="bracketsList" class="space-y-3">
+                            <!-- Brackets will be listed here -->
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-[#252d3d] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold neon-yellow" id="statsTotal">0</div>
+                            <p class="text-gray-400">ทีมทั้งหมด</p>
+                        </div>
+                        <div class="bg-[#252d3d] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-green-400" id="statsApproved">0</div>
+                            <p class="text-gray-400">ทีมอนุมัติแล้ว</p>
+                        </div>
+                        <div class="bg-[#252d3d] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-red-400" id="statsBrackets">0</div>
+                            <p class="text-gray-400">จำนวนการแข่ง</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] hidden modal-backdrop">
+        <div class="bg-[#1a1f2e] border-2 border-yellow-600 rounded-lg p-8 max-w-md w-full mx-4 fade-in">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center">
+                <i class="fas fa-sign-in-alt mr-2"></i>เข้าสู่ระบบ
+            </h2>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-6">
+                    <label class="block text-yellow-300 font-bold mb-2">อีเมล</label>
+                    <input type="email" id="loginEmail" placeholder="example@mail.com" required class="w-full px-4 py-3 rounded-lg outline-none">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-yellow-300 font-bold mb-2">รหัสผ่าน</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required class="w-full px-4 py-3 rounded-lg outline-none">
+                </div>
+
+                <div class="p-4 bg-[#252d3d] rounded-lg mb-6">
+                    <p class="text-xs text-gray-400 mb-2"><span class="font-bold">👤 บัญชีทดสอบนักเรียน:</span></p>
+                    <p class="text-xs text-gray-300 mb-3">อีเมล: student@nanoi.ac.th | รหัสผ่าน: student2026</p>
+                    <p class="text-xs text-gray-400 mb-2"><span class="font-bold text-red-400">🔐 บัญชีแอดมิน:</span></p>
+                    <p class="text-xs text-gray-300">อีเมล: admin@nanoi.ac.th | รหัสผ่าน: nanoi2026</p>
+                </div>
+
+                <button type="submit" class="btn-gold w-full py-3 rounded-lg font-bold mb-4">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+
+            <button onclick="closeLoginModal()" class="w-full py-3 rounded-lg font-bold border-2 border-gray-500 text-gray-300 hover:bg-gray-900 transition">
+                ยกเลิก
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 flex items-center gap-3 fade-in">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ========== STATE MANAGEMENT ==========
+        const state = {
+            user: null,
+            teams: [],
+            brackets: [],
+            isAdmin: false
+        };
+
+        // ========== INITIALIZATION ==========
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeMembers();
+            loadFromStorage();
+            updateUI();
+        });
+
+        function initializeMembers() {
+            const container = document.getElementById('membersContainer');
+            container.innerHTML = '';
+            for (let i = 1; i <= 4; i++) {
+                container.innerHTML += `
+                    <div class="bg-[#252d3d] p-6 rounded-lg">
+                        <h4 class="text-yellow-300 font-bold mb-4">สมาชิกที่ ${i}</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-300 font-bold mb-2">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                                <input type="text" id="member${i}Name" placeholder="ชื่อจริง นามสกุล" required class="w-full px-4 py-3 rounded-lg outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 font-bold mb-2">Free Fire UID <span class="text-red-500">*</span></label>
+                                <input type="number" id="member${i}UID" placeholder="UID จากเกม" required class="w-full px-4 py-3 rounded-lg outline-none">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ========== AUTHENTICATION ==========
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Admin Login
+            if (email === 'admin@nanoi.ac.th' && password === 'nanoi2026') {
+                state.user = { email, name: 'ผู้ดูแลระบบ', role: 'admin' };
+                state.isAdmin = true;
+                showToast('✅ เข้าสู่ระบบแอดมินสำเร็จ!');
+            }
+            // Student Login
+            else if (email === 'student@nanoi.ac.th' && password === 'student2026') {
+                state.user = { email, name: 'นักเรียน', role: 'student' };
+                state.isAdmin = false;
+                showToast('✅ เข้าสู่ระบบสำเร็จ!');
+            }
+            else {
+                showToast('❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'error');
+                return;
+            }
+
+            saveToStorage();
+            updateUI();
+            closeLoginModal();
+        }
+
+        function logout() {
+            state.user = null;
+            state.isAdmin = false;
+            saveToStorage();
+            updateUI();
+            showToast('👋 ออกจากระบบสำเร็จ');
+        }
+
+        // ========== TEAM REGISTRATION ==========
+        function submitTeam(event) {
+            event.preventDefault();
+
+            const teamName = document.getElementById('teamName').value;
+            const captainPhone = document.getElementById('captainPhone').value;
+
+            const members = [];
+            for (let i = 1; i <= 4; i++) {
+                members.push({
+                    name: document.getElementById(`member${i}Name`).value,
+                    uid: document.getElementById(`member${i}UID`).value
+                });
+            }
+
+            const reserve = {
+                name: document.getElementById('reserveName').value,
+                uid: document.getElementById('reserveUID').value
+            };
+
+            const team = {
+                id: Date.now(),
+                teamName,
+                captainPhone,
+                members,
+                reserve,
+                status: 'pending',
+                registeredAt: new Date().toLocaleString('th-TH')
+            };
+
+            state.teams.push(team);
+            saveToStorage();
+            displayTeams();
+            updateAdminPanel();
+
+            document.getElementById('registerForm').reset();
+            showToast('✅ ลงทะเบียนทีมสำเร็จ! รอการอนุมัติจากแอดมิน');
+            scrollToSection('register');
+        }
+
+        function displayTeams() {
+            const container = document.getElementById('teamsList');
+            const teams = state.teams.filter(t => t.status !== 'rejected');
+
+            if (teams.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">ยังไม่มีทีมที่ลงทะเบียน</p>';
+                return;
+            }
+
+            container.innerHTML = teams.map(team => `
+                <div class="team-badge p-6 rounded-lg card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-yellow-400">${team.teamName}</h4>
+                            <p class="text-sm text-gray-400">เบอร์โทร: ${team.captainPhone}</p>
+                        </div>
+                        <span class="status-badge status-${team.status}">
+                            ${team.status === 'pending' ? '⏳ รอการอนุมัติ' : '✅ อนุมัติแล้ว'}
+                        </span>
+                    </div>
+                    
+                    <div class="bg-[#2d3142] p-4 rounded-lg mb-4">
+                        <h5 class="text-yellow-300 font-bold mb-3">📋 สมาชิก</h5>
+                        <div class="space-y-2 text-sm">
+                            ${team.members.map((m, idx) => `<div class="text-gray-300">👤 ${idx + 1}. ${m.name} (UID: ${m.uid})</div>`).join('')}
+                            <div class="text-gray-300 border-t border-gray-600 pt-2 mt-2">🛡️ สำรอง: ${team.reserve.name} (UID: ${team.reserve.uid})</div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-xs text-gray-500">ลงทะเบียนเมื่อ: ${team.registeredAt}</div>
+                </div>
+            `).join('');
+        }
+
+        // ========== ADMIN PANEL ==========
+        function updateAdminPanel() {
+            if (!state.isAdmin) return;
+
+            updatePendingTeams();
+            updateApprovedTeams();
+            updateBracketDropdowns();
+            updateBracketsList();
+            updateStatistics();
+            updateBracketDisplay();
+        }
+
+        function updatePendingTeams() {
+            const container = document.getElementById('pendingTeams');
+            const pending = state.teams.filter(t => t.status === 'pending');
+
+            if (pending.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">ไม่มีทีมรอการอนุมัติ</p>';
+                return;
+            }
+
+            container.innerHTML = pending.map(team => `
+                <div class="bg-[#252d3d] p-4 rounded-lg border-l-4 border-orange-500">
+                    <h4 class="text-yellow-400 font-bold mb-2">${team.teamName}</h4>
+                    <p class="text-sm text-gray-400 mb-4">📞 ${team.captainPhone}</p>
+                    <div class="space-y-1 text-xs text-gray-300 mb-4">
+                        ${team.members.map(m => `<div>👤 ${m.name} (${m.uid})</div>`).join('')}
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="approveTeam(${team.id})" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg font-bold text-sm transition">
+                            <i class="fas fa-check mr-1"></i>อนุมัติ
+                        </button>
+                        <button onclick="rejectTeam(${team.id})" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg font-bold text-sm transition">
+                            <i class="fas fa-times mr-1"></i>ปฏิเสธ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateApprovedTeams() {
+            const container = document.getElementById('approvedTeams');
+            const approved = state.teams.filter(t => t.status === 'approved');
+
+            if (approved.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">ไม่มีทีมที่อนุมัติ</p>';
+                return;
+            }
+
+            container.innerHTML = approved.map(team => `
+                <div class="bg-[#252d3d] p-4 rounded-lg border-l-4 border-green-500">
+                    <h4 class="text-green-400 font-bold mb-2">✅ ${team.teamName}</h4>
+                    <p class="text-sm text-gray-400 mb-4">📞 ${team.captainPhone}</p>
+                    <div class="space-y-1 text-xs text-gray-300">
+                        ${team.members.map(m => `<div>👤 ${m.name}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function approveTeam(teamId) {
+            const team = state.teams.find(t => t.id === teamId);
+            if (team) {
+                team.status = 'approved';
+                saveToStorage();
+                updateAdminPanel();
+                displayTeams();
+                showToast(`✅ อนุมัติทีม ${team.teamName} สำเร็จ`);
+            }
+        }
+
+        function rejectTeam(teamId) {
+            const team = state.teams.find(t => t.id === teamId);
+            if (team) {
+                team.status = 'rejected';
+                saveToStorage();
+                updateAdminPanel();
+                displayTeams();
+                showToast(`❌ ปฏิเสธทีม ${team.teamName}`);
+            }
+        }
+
+        function updateBracketDropdowns() {
+            const approved = state.teams.filter(t => t.status === 'approved');
+            const select1 = document.getElementById('bracketTeam1');
+            const select2 = document.getElementById('bracketTeam2');
+
+            const options = approved.map(t => `<option value="${t.id}">${t.teamName}</option>`).join('');
+            select1.innerHTML = '<option value="">-- เลือกทีมที่ 1 --</option>' + options;
+            select2.innerHTML = '<option value="">-- เลือกทีมที่ 2 --</option>' + options;
+        }
+
+        function addBracket() {
+            const team1Id = parseInt(document.getElementById('bracketTeam1').value);
+            const team2Id = parseInt(document.getElementById('bracketTeam2').value);
+
+            if (!team1Id || !team2Id) {
+                showToast('⚠️ กรุณาเลือกทั้งสองทีม', 'error');
+                return;
+            }
+
+            if (team1Id === team2Id) {
+                showToast('⚠️ ไม่สามารถเลือกทีมเดียวกันได้', 'error');
+                return;
+            }
+
+            const team1 = state.teams.find(t => t.id === team1Id);
+            const team2 = state.teams.find(t => t.id === team2Id);
+
+            const bracket = {
+                id: Date.now(),
+                team1: { id: team1Id, name: team1.teamName, score: 0 },
+                team2: { id: team2Id, name: team2.teamName, score: 0 },
+                status: 'pending'
+            };
+
+            state.brackets.push(bracket);
+            saveToStorage();
+            updateAdminPanel();
+            showToast('✅ เพิ่มการแข่งสำเร็จ');
+            document.getElementById('bracketTeam1').value = '';
+            document.getElementById('bracketTeam2').value = '';
+        }
+
+        function updateBracketsList() {
+            const container = document.getElementById('bracketsList');
+            
+            if (state.brackets.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-4">ยังไม่มีการแข่งขัน</p>';
+                return;
+            }
+
+            container.innerHTML = state.brackets.map(bracket => `
+                <div class="bg-[#252d3d] p-4 rounded-lg flex items-center justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-yellow-300 font-bold">${bracket.team1.name}</span>
+                            <span class="bg-yellow-600 px-3 py-1 rounded-lg text-white font-bold">${bracket.team1.score}</span>
+                        </div>
+                        <div class="text-center text-gray-400 text-sm mb-3">VS</div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-yellow-300 font-bold">${bracket.team2.name}</span>
+                            <span class="bg-yellow-600 px-3 py-1 rounded-lg text-white font-bold">${bracket.team2.score}</span>
+                        </div>
+                    </div>
+                    <div class="ml-4 flex flex-col gap-2">
+                        <input type="number" id="score1_${bracket.id}" value="${bracket.team1.score}" min="0" max="999" class="w-16 px-2 py-1 rounded text-center" onchange="updateScore(${bracket.id}, true, this.value)">
+                        <input type="number" id="score2_${bracket.id}" value="${bracket.team2.score}" min="0" max="999" class="w-16 px-2 py-1 rounded text-center" onchange="updateScore(${bracket.id}, false, this.value)">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateScore(bracketId, isTeam1, score) {
+            const bracket = state.brackets.find(b => b.id === bracketId);
+            if (bracket) {
+                if (isTeam1) {
+                    bracket.team1.score = parseInt(score) || 0;
+                } else {
+                    bracket.team2.score = parseInt(score) || 0;
+                }
+                saveToStorage();
+                updateBracketsList();
+                updateBracketDisplay();
+                showToast('✅ อัปเดตคะแนนสำเร็จ');
+            }
+        }
+
+        function updateStatistics() {
+            const total = state.teams.length;
+            const approved = state.teams.filter(t => t.status === 'approved').length;
+            const brackets = state.brackets.length;
+
+            document.getElementById('statsTotal').textContent = total;
+            document.getElementById('statsApproved').textContent = approved;
+            document.getElementById('statsBrackets').textContent = brackets;
+            document.getElementById('registeredCount').textContent = total + ' ทีม';
+            document.getElementById('approvedCount').textContent = approved + ' ทีม';
+        }
+
+        function updateBracketDisplay() {
+            const container = document.getElementById('bracketContainer');
+            
+            if (state.brackets.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">ยังไม่มีข้อมูลการแข่งขัน</p>';
+                return;
+            }
+
+            container.innerHTML = state.brackets.map(bracket => `
+                <div class="card-dark p-6 rounded-lg">
+                    <div class="text-center mb-4">
+                        <div class="text-yellow-400 font-bold text-lg mb-2">${bracket.team1.name}</div>
+                        <div class="bg-yellow-600 inline-block px-6 py-2 rounded-lg font-bold text-white text-2xl mb-2">${bracket.team1.score}</div>
+                    </div>
+                    <div class="text-center text-gray-400 font-bold text-xl mb-4">VS</div>
+                    <div class="text-center">
+                        <div class="text-yellow-400 font-bold text-lg mb-2">${bracket.team2.name}</div>
+                        <div class="bg-yellow-600 inline-block px-6 py-2 rounded-lg font-bold text-white text-2xl">${bracket.team2.score}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== UI MANAGEMENT ==========
+        function updateUI() {
+            const userDisplay = document.getElementById('userDisplay');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminPanel = document.getElementById('adminPanel');
+
+            if (state.user) {
+                userDisplay.classList.remove('hidden');
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                document.getElementById('userName').textContent = state.user.name;
+                document.getElementById('userRole').textContent = state.user.role === 'admin' ? '👑 ผู้ดูแลระบบ' : '👤 นักเรียน';
+
+                if (state.isAdmin) {
+                    adminPanel.classList.remove('section-hidden');
+                    updateAdminPanel();
+                } else {
+                    adminPanel.classList.add('section-hidden');
+                }
+            } else {
+                userDisplay.classList.add('hidden');
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                adminPanel.classList.add('section-hidden');
+            }
+
+            displayTeams();
+            updateBracketDisplay();
+            updateStatistics();
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ========== STORAGE ==========
+        function saveToStorage() {
+            localStorage.setItem('tournamentData', JSON.stringify({
+                user: state.user,
+                teams: state.teams,
+                brackets: state.brackets,
+                isAdmin: state.isAdmin
+            }));
+        }
+
+        function loadFromStorage() {
+            const data = localStorage.getItem('tournamentData');
+            if (data) {
+                const parsed = JSON.parse(data);
+                state.user = parsed.user;
+                state.teams = parsed.teams || [];
+                state.brackets = parsed.brackets || [];
+                state.isAdmin = parsed.isAdmin || false;
+            }
+        }
+
+        // ========== NOTIFICATIONS ==========
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ========== KEYBOARD SHORTCUTS ==========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>
