@@ -71,19 +71,16 @@
         <div class="bg-[#12131a] border border-gray-800 w-full max-w-md rounded-2xl p-6 relative">
             <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-xl">&times;</button>
             <h3 class="text-xl font-bold text-yellow-400 mb-2">เข้าสู่ระบบใช้งาน</h3>
-            <p class="text-gray-400 text-xs mb-6">ทดสอบสิทธิ์แอดมินให้กรอกอีเมลแอดมินของโรงเรียนที่ระบบตั้งไว้</p>
+            <p class="text-gray-400 text-xs mb-6">กรุณาป้อนอีเมลและรหัสผ่านของคุณ</p>
             
             <form onsubmit="handleMockLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-gray-400 mb-2">อีเมลผู้ใช้งาน (Email)</label>
-                    <input type="email" id="login-email" required placeholder="เช่น admin@nanoi.ac.th" class="w-full bg-[#0b0c10] border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
+                    <input type="email" id="login-email" required placeholder="ป้อนอีเมลของคุณ" class="w-full bg-[#0b0c10] border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-400 mb-2">รหัสผ่าน (Password)</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-[#0b0c10] border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
-                </div>
-                <div class="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-3 text-[11px] text-yellow-400/80">
-                    💡 <strong>บัญชีทดสอบแอดมิน:</strong><br>Email: <span class="underline">admin@nanoi.ac.th</span> | Pass: <span class="underline">nanoi2026</span>
+                    <input type="password" id="login-password" required placeholder="ป้อนรหัสผ่านของคุณ" class="w-full bg-[#0b0c10] border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
                 </div>
                 <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-xl text-sm transition mt-2">
                     ยืนยันเข้าสู่ระบบ
@@ -187,6 +184,37 @@
                 <div class="flex gap-3 justify-end">
                     <button onclick="closeScoreModal()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-2 rounded-lg text-sm">ยกเลิก</button>
                     <button onclick="saveScores()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-2 rounded-lg text-sm">💾 บันทึกคะแนน</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ตรวจสอบและจัดการทีม -->
+    <div id="team-manage-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4 overflow-y-auto py-8">
+        <div class="bg-[#12131a] border border-red-800 w-full max-w-4xl rounded-2xl p-6 relative">
+            <button onclick="closeTeamManageModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-xl">&times;</button>
+            <h3 class="text-xl font-bold text-red-400 mb-1">👥 ตรวจสอบและจัดการทีม</h3>
+            <p class="text-gray-400 text-xs mb-6">อนุมัติหรือปฏิเสธการสมัครของทีม</p>
+            
+            <div class="space-y-6">
+                <!-- ทีมรอการอนุมัติ -->
+                <div>
+                    <h4 class="text-sm font-bold text-orange-400 mb-3">⏳ ทีมรอการอนุมัติ</h4>
+                    <div id="pending-teams-container" class="space-y-3 max-h-96 overflow-y-auto">
+                        <p class="text-gray-400 text-xs text-center py-4">ไม่มีทีมรอการอนุมัติ</p>
+                    </div>
+                </div>
+
+                <!-- ทีมที่อนุมัติแล้ว -->
+                <div class="border-t border-gray-700 pt-6">
+                    <h4 class="text-sm font-bold text-green-400 mb-3">✅ ทีมที่อนุมัติแล้ว</h4>
+                    <div id="approved-teams-container" class="space-y-3 max-h-96 overflow-y-auto">
+                        <p class="text-gray-400 text-xs text-center py-4">ไม่มีทีมที่อนุมัติ</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 justify-end border-t border-gray-700 pt-6">
+                    <button onclick="closeTeamManageModal()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-2 rounded-lg text-sm">ปิด</button>
                 </div>
             </div>
         </div>
@@ -306,19 +334,19 @@
 
         // ข้อมูลทีมและคะแนน
         let teamsData = [
-            { id: 1, name: "นาน้อยกิฟเต็ดอีสปอร์ต", scores: { 
+            { id: 1, name: "นาน้อยกิฟเต็ดอีสปอร์ต", phone: "08X-XXX-XXXX", status: "pending", scores: { 
                 game1: { rank: 0, kill: 0 }, game2: { rank: 0, kill: 0 }, game3: { rank: 0, kill: 0 }, 
                 game4: { rank: 0, kill: 0 }, game5: { rank: 0, kill: 0 }, game6: { rank: 0, kill: 0 } 
             }},
-            { id: 2, name: "น่านสตรีทบอย", scores: { 
+            { id: 2, name: "น่านสตรีทบอย", phone: "08X-XXX-XXXX", status: "approved", scores: { 
                 game1: { rank: 0, kill: 0 }, game2: { rank: 0, kill: 0 }, game3: { rank: 0, kill: 0 }, 
                 game4: { rank: 0, kill: 0 }, game5: { rank: 0, kill: 0 }, game6: { rank: 0, kill: 0 } 
             }},
-            { id: 3, name: "ม.4 ตึงๆ", scores: { 
+            { id: 3, name: "ม.4 ตึงๆ", phone: "08X-XXX-XXXX", status: "pending", scores: { 
                 game1: { rank: 0, kill: 0 }, game2: { rank: 0, kill: 0 }, game3: { rank: 0, kill: 0 }, 
                 game4: { rank: 0, kill: 0 }, game5: { rank: 0, kill: 0 }, game6: { rank: 0, kill: 0 } 
             }},
-            { id: 4, name: "สามแยกไฟแดง", scores: { 
+            { id: 4, name: "สามแยกไฟแดง", phone: "08X-XXX-XXXX", status: "approved", scores: { 
                 game1: { rank: 0, kill: 0 }, game2: { rank: 0, kill: 0 }, game3: { rank: 0, kill: 0 }, 
                 game4: { rank: 0, kill: 0 }, game5: { rank: 0, kill: 0 }, game6: { rank: 0, kill: 0 } 
             }}
@@ -378,6 +406,93 @@
             currentEditingTeam = null;
             currentEditingGame = null;
             document.getElementById('score-input-section').classList.add('hidden');
+        }
+
+        // ฟังก์ชันเปิดหน้าต่างตรวจสอบทีม
+        function openTeamManageModal() {
+            const modal = document.getElementById('team-manage-modal');
+            modal.classList.remove('hidden');
+            displayTeamsForManagement();
+        }
+
+        // ฟังก์ชันปิดหน้าต่างตรวจสอบทีม
+        function closeTeamManageModal() {
+            const modal = document.getElementById('team-manage-modal');
+            modal.classList.add('hidden');
+        }
+
+        // แสดงทีมสำหรับการจัดการ
+        function displayTeamsForManagement() {
+            const pendingContainer = document.getElementById('pending-teams-container');
+            const approvedContainer = document.getElementById('approved-teams-container');
+
+            const pending = teamsData.filter(t => t.status === 'pending');
+            const approved = teamsData.filter(t => t.status === 'approved');
+
+            // แสดงทีมรอการอนุมัติ
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = '<p class="text-gray-400 text-xs text-center py-4">ไม่มีทีมรอการอนุมัติ</p>';
+            } else {
+                pendingContainer.innerHTML = pending.map(team => `
+                    <div class="bg-[#1a1212] border border-orange-900/50 p-4 rounded-lg">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h5 class="text-sm font-bold text-orange-400">${team.name}</h5>
+                                <p class="text-xs text-gray-400">📞 ${team.phone}</p>
+                            </div>
+                            <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">⏳ รอการอนุมัติ</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="approveTeam(${team.id})" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-xs transition">
+                                ✅ อนุมัติ
+                            </button>
+                            <button onclick="rejectTeam(${team.id})" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded text-xs transition">
+                                ❌ ปฏิเสธ
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // แสดงทีมที่อนุมัติแล้ว
+            if (approved.length === 0) {
+                approvedContainer.innerHTML = '<p class="text-gray-400 text-xs text-center py-4">ไม่มีทีมที่อนุมัติ</p>';
+            } else {
+                approvedContainer.innerHTML = approved.map(team => `
+                    <div class="bg-[#0b1a0b] border border-green-900/50 p-4 rounded-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h5 class="text-sm font-bold text-green-400">✅ ${team.name}</h5>
+                                <p class="text-xs text-gray-400">📞 ${team.phone}</p>
+                            </div>
+                            <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">อนุมัติแล้ว</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // อนุมัติทีม
+        function approveTeam(teamId) {
+            const team = teamsData.find(t => t.id === teamId);
+            if (team) {
+                team.status = 'approved';
+                saveToLocalStorage();
+                displayTeamsForManagement();
+                updateBracketDisplay();
+                alert(`✅ อนุมัติทีม ${team.name} สำเร็จ`);
+            }
+        }
+
+        // ปฏิเสธทีม
+        function rejectTeam(teamId) {
+            const team = teamsData.find(t => t.id === teamId);
+            if (team) {
+                team.status = 'rejected';
+                saveToLocalStorage();
+                displayTeamsForManagement();
+                alert(`❌ ปฏิเสธทีม ${team.name}`);
+            }
         }
 
         // เติมตัวเลือกทีมใน select
@@ -498,13 +613,18 @@
             const display = document.getElementById('bracket-display');
             
             // เรียงลำดับทีมตามคะแนนรวม
-            const sortedTeams = [...teamsData].sort((a, b) => {
+            const sortedTeams = [...teamsData].filter(t => t.status === 'approved').sort((a, b) => {
                 const aTotal = Object.values(a.scores).reduce((sum, s) => sum + s.rank + s.kill, 0);
                 const bTotal = Object.values(b.scores).reduce((sum, s) => sum + s.rank + s.kill, 0);
                 return bTotal - aTotal;
             });
 
             display.innerHTML = '';
+
+            if (sortedTeams.length === 0) {
+                display.innerHTML = '<div class="text-center text-gray-500">ยังไม่มีข้อมูลคะแนน</div>';
+                return;
+            }
 
             // คอลัมน์ 1: รอบคัดเลือก (Top 8)
             const col1 = document.createElement('div');
@@ -580,7 +700,7 @@
                     <div class="bg-[#0f0b0b] border border-red-950 p-5 rounded-xl">
                         <h4 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-3">📋 ตรวจสอบทีม</h4>
                         <p class="text-gray-400 text-xs leading-relaxed mb-4">ตรวจสอบและอนุมัติการลงทะเบียนทีม</p>
-                        <button onclick="alert('ฟีเจอร์กำลังพัฒนา')" class="w-full bg-red-900/40 hover:bg-red-900/60 border border-red-700/50 text-red-200 font-bold py-2.5 rounded-lg text-xs transition cursor-pointer">
+                        <button onclick="openTeamManageModal()" class="w-full bg-red-900/40 hover:bg-red-900/60 border border-red-700/50 text-red-200 font-bold py-2.5 rounded-lg text-xs transition cursor-pointer">
                             👥 จัดการทีม
                         </button>
                     </div>
